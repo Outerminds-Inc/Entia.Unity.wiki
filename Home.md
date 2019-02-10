@@ -7,6 +7,7 @@
 [logo]:https://github.com/outerminds/Entia/blob/master/Resources/Logo.png
 [releases]:https://github.com/outerminds/Entia.Unity/releases
 [wiki]:https://github.com/outerminds/Entia.Unity/wiki
+[wiki/controller]:https://github.com/outerminds/Entia.Unity/wiki/Controller
 [wiki/component]:https://github.com/outerminds/Entia/wiki/Component
 [wiki/system]:https://github.com/outerminds/Entia/wiki/System
 [wiki/resource]:https://github.com/outerminds/Entia/wiki/Resource
