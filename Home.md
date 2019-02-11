@@ -14,9 +14,9 @@
 [wiki/resource]:https://github.com/outerminds/Entia/wiki/Resource
 [wiki/node]:https://github.com/outerminds/Entia/wiki/Node
 [wiki/queryable]:https://github.com/outerminds/Entia/wiki/Queryable
-[tutorial/plugins]:https://github.com/outerminds/Entia.Unity/blob/master/Resources/Plugins.png
-[tutorial/add-component]:https://github.com/outerminds/Entia.Unity/blob/master/Resources/AddComponent.png
-[tutorial/add-controller]:https://github.com/outerminds/Entia.Unity/blob/master/Resources/AddController.png
+[tutorial/plugins]:https://github.com/outerminds/Entia.Unity/blob/master/Resources/Plugins.PNG
+[tutorial/add-component]:https://github.com/outerminds/Entia.Unity/blob/master/Resources/AddComponents.PNG
+[tutorial/add-controller]:https://github.com/outerminds/Entia.Unity/blob/master/Resources/AddController.PNG
 [documentation]:./
 # ![Entia.Unity][logo]
 
