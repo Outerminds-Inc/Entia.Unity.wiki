@@ -37,12 +37,12 @@ ___
 ___
 
 # Installation
-- [Download][releases] the most recent stable version of Entia.Unity.
+- [Download][releases] the most recent stable version of **Entia.Unity**.
 - Extract the content of the _zip_ file in a _Plugins_ folder in your Unity project (ex: _Project/Assets/Plugins/Entia/_).
 
 ![][tutorial/plugins]
 - Ensure that you have a _[.Net Core Runtime][net-core]_ with version 2.0+ (required for the code generator to work).
-- Optionally install the Visual Studio extension _Entia.Analyze.vsix_ to get _Entia_ specific code analysis.
+- Optionally install the Visual Studio extension _Entia.Analyze.vsix_ to get [**Entia**][entia] specific code analysis.
 ___
 
 # Tutorial
@@ -240,7 +240,7 @@ namespace Controllers
 ___
 
 # References
-Most of the integration with the Unity game engine is done through what are called _references_. These are convenient _MonoBehaviour_ wrappers that act as constructors and visualizers for **[Entia][entia]** elements. After initialization, references are only debug views for what is going on the **[Entia][entia]** side and are not strictly required. Other than [ControllerReference][wiki/controller] (which is where you define your execution graph), you will never have to define references yourself since the [code generator](#generator) will do all the boilerplate work.
+Most of the integration with the Unity game engine is done through what are called _references_. These are convenient _MonoBehaviour_ wrappers that act as constructors and visualizers for [**Entia**][entia] elements. After initialization, references are only debug views for what is going on the [**Entia**][entia] side and are not strictly required. Other than [ControllerReference][wiki/controller] (which is where you define your execution graph), you will never have to define references yourself since the [code generator](#generator) will do all the boilerplate work.
 
 # Generator
 A lightweight code generator comes packaged with **Entia.Unity** to make the integration with the Unity game engine more seamless. It generates corresponding [references](#References) for every [component][wiki/component] and [resource][wiki/resource] that you define such that they can be inspected and adjusted in the editor just like regular _MonoBehaviour_ components. Additionally, it will generate convenient extensions for your [systems][wiki/system] to simplify their usage.
