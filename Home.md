@@ -54,7 +54,16 @@ using Entia.Unity;
 namespace Components
 {
     public struct IsFrozen : IComponent { }
-    public struct Mass : IComponent { public float Value; }
+
+    public struct Physics : IComponent
+    {
+        [Default(1f)]
+        public float Mass;
+        [Default(3f)]
+        public float Drag;
+        [Default(-2f)]
+        public float Gravity;
+    }
 
     public struct Velocity : IComponent
     {
@@ -62,15 +71,22 @@ namespace Components
         public float X, Y;
     }
 
+
     public struct Input : IComponent
     {
+        [Disable]
         public float Direction;
+        [Disable]
         public bool Jump;
     }
 
     public struct Motion : IComponent
     {
-        public float Speed;
+        [Default(2f)]
+        public float Acceleration;
+        [Default(0.25f)]
+        public float MaximumSpeed;
+        [Default(0.75f)]
         public float JumpForce;
     }
 }
@@ -116,7 +132,7 @@ namespace Systems
         {
             public readonly Write<Components.Velocity> Velocity;
             public readonly Read<Components.Motion> Motion;
-            public readonly Read<Components.Mass> Mass;
+            public readonly Read<Components.Physics> Mass;
             public readonly Read<Components.Input> Input;
         }
 
@@ -130,26 +146,44 @@ namespace Systems
             {
                 ref var velocity = ref item.Velocity();
                 ref readonly var motion = ref item.Motion();
-                ref readonly var mass = ref item.Mass();
+                ref readonly var physics = ref item.Physics();
                 ref readonly var input = ref item.Input();
 
-                velocity.X += (input.Direction * motion.Speed * time.Delta) / mass.Value;
-                if (input.Jump) velocity.Y += motion.JumpForce / mass.Value;
+                var drag = 1f - physics.Drag * time.Delta;
+                velocity.X *= drag;
+                velocity.Y *= drag;
+
+                velocity.X += (input.Direction * motion.Acceleration * time.Delta) / physics.Mass;
+                if (input.Jump) velocity.Y += motion.JumpForce / physics.Mass;
+                velocity.Y += physics.Gravity * time.Delta;
+
+                if (velocity.X < -motion.MaximumSpeed) velocity.X = -motion.MaximumSpeed;
+                if (velocity.X > motion.MaximumSpeed) velocity.X = motion.MaximumSpeed;
             }
         }
     }
 
     public struct UpdatePosition : IRun
     {
-        public readonly Group<Unity<Transform>, Read<Components.Velocity>> Group;
+        public readonly Group<Unity<Transform>, Write<Components.Velocity>> Group;
 
         public void Run()
         {
             foreach (ref readonly var item in Group)
             {
                 var transform = item.Transform();
-                ref readonly var velocity = ref item.Velocity();
-                transform.position += new Vector3(velocity.X, velocity.Y);
+                ref var velocity = ref item.Velocity();
+
+                var position = transform.position;
+                position += new Vector3(velocity.X, velocity.Y);
+
+                if (position.y < 0)
+                {
+                    position.y = 0;
+                    velocity.Y = 0;
+                }
+
+                transform.position = position;
             }
         }
     }
