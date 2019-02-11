@@ -24,6 +24,7 @@ ___
 
 ### Content
 - [Installation](#installation)
+- [Getting Started](#getting-started)
 - [References](#references)
 - [Generator](#generator)
 - [Wiki][wiki]
@@ -35,6 +36,30 @@ ___
 - Ensure that you have a _[.Net Core Runtime][net-core]_ with version 2.0+ (required for the code generator to work).
 - Optionally install the Visual Studio extension _Entia.Analyze.vsix_ to get _Entia_ specific code analysis.
 - For more details, please consult the [wiki][wiki].
+___
+
+# Getting Started
+- Define a custom `ControllerReference` that will run your [systems][wiki/system].
+```csharp
+using Entia.Core;
+using Entia.Nodes;
+using Entia.Unity;
+using static Entia.Nodes.Node;
+
+namespace Controllers
+{
+    public class TestController : ControllerReference
+    {
+        public override Node Node =>
+            Sequence("TestController",
+                // Insert systems here using 'System<T>()' where 'T' is your system type.
+                Nodes.Default, // This library node holds useful Unity-specific systems.
+                System<Systems.Move>(),
+                System<Systems.Spawner>()
+            );
+    }
+}
+```
 ___
 
 # References
