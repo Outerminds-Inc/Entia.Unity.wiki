@@ -8,6 +8,7 @@
 [releases]:https://github.com/outerminds/Entia.Unity/releases
 [wiki]:https://github.com/outerminds/Entia.Unity/wiki
 [wiki/controller]:https://github.com/outerminds/Entia.Unity/wiki/Controller
+[wiki/entity]:https://github.com/outerminds/Entia/wiki/Entity
 [wiki/component]:https://github.com/outerminds/Entia/wiki/Component
 [wiki/system]:https://github.com/outerminds/Entia/wiki/System
 [wiki/resource]:https://github.com/outerminds/Entia/wiki/Resource
@@ -215,6 +216,7 @@ namespace Controllers
 
 ![][tutorial/add-controller]
 
+- Press _Play_ and appreciate your moving and jumping player [entity][wiki/entity].
 ___
 
 # References
