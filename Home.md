@@ -11,6 +11,8 @@
 [wiki/component]:https://github.com/outerminds/Entia/wiki/Component
 [wiki/system]:https://github.com/outerminds/Entia/wiki/System
 [wiki/resource]:https://github.com/outerminds/Entia/wiki/Resource
+[tutorial/plugins]:https://github.com/outerminds/Entia.Unity/blob/master/Resources/Plugins.png
+[tutorial/step1]:https://github.com/outerminds/Entia.Unity/blob/master/Resources/Step1.png
 [documentation]:./
 # ![Entia.Unity][logo]
 
@@ -33,12 +35,89 @@ ___
 # Installation
 - [Download][releases] the most recent stable version of Entia.Unity.
 - Extract the content of the _zip_ file in a _Plugins_ folder in your Unity project (ex: _Project/Assets/Plugins/Entia/_).
+
+![][tutorial/plugins]
 - Ensure that you have a _[.Net Core Runtime][net-core]_ with version 2.0+ (required for the code generator to work).
 - Optionally install the Visual Studio extension _Entia.Analyze.vsix_ to get _Entia_ specific code analysis.
 - For more details, please consult the [wiki][wiki].
 ___
 
 # Getting Started
+- Define a couple [components][wiki/component].
+```csharp
+using Entia;
+
+namespace Components
+{
+    public struct IsFrozen : IComponent { }
+    public struct Velocity : IComponent { public float X, Y; }
+    public struct Mass : IComponent { public float Value; }
+
+    public struct Motion : IComponent
+    {
+        public float Speed;
+        public float JumpForce;
+    }
+}
+```
+- By focusing Unity, the code generator should run and create a _Generated_ folder with generated versions of your [components][wiki/component].
+  - If no `GeneratorSettings` asset previously existed, the generator will create a default one named _Settings_ in the same folder where you installed **Entia.Unity**.
+  - Using the `GeneratorSettings` asset, you can customize the behavior of the generator.
+- Define a couple [systems][wiki/system]
+```csharp
+using Entia.Injectables;
+using Entia.Queryables;
+using Entia.Systems;
+using UnityEngine;
+
+namespace Systems
+{
+    public struct UpdateVelocity : IRun
+    {
+        [None(typeof(Components.IsFrozen))]
+        public readonly struct Query : IQueryable
+        {
+            public readonly Write<Components.Velocity> Velocity;
+            public readonly Read<Components.Motion> Motion;
+            public readonly Read<Components.Mass> Mass;
+            public readonly Read<Components.Input> Input;
+        }
+
+        public readonly Resource<Entia.Resources.Time>.Read Time;
+        public readonly Group<Query> Group;
+
+        public void Run()
+        {
+            ref readonly var time = ref Time.Value;
+            foreach (ref readonly var item in Group)
+            {
+                ref var velocity = ref item.Velocity();
+                ref readonly var motion = ref item.Motion();
+                ref readonly var mass = ref item.Mass();
+                ref readonly var input = ref item.Input();
+
+                velocity.X += (input.Direction * motion.Speed * time.Delta) / mass.Value;
+                if (input.Jump) velocity.Y += motion.JumpForce / mass.Value;
+            }
+        }
+    }
+
+    public struct UpdatePosition : IRun
+    {
+        public readonly Group<Unity<Transform>, Read<Components.Velocity>> Group;
+
+        public void Run()
+        {
+            foreach (ref readonly var item in Group)
+            {
+                var transform = item.Transform();
+                ref readonly var velocity = ref item.Velocity();
+                transform.position += new Vector3(velocity.X, velocity.Y);
+            }
+        }
+    }
+}
+```
 - Define a custom `ControllerReference` that will run your [systems][wiki/system].
 ```csharp
 using Entia.Core;
@@ -48,18 +127,22 @@ using static Entia.Nodes.Node;
 
 namespace Controllers
 {
-    public class TestController : ControllerReference
+    public class Main : ControllerReference
     {
         public override Node Node =>
             Sequence("TestController",
-                // Insert systems here using 'System<T>()' where 'T' is your system type.
-                Nodes.Default, // This library node holds useful Unity-specific systems.
-                System<Systems.Move>(),
-                System<Systems.Spawner>()
+                Nodes.Default,
+                System<Systems.UpdatePosition>(),
+                System<Systems.UpdateVelocity>()
             );
     }
 }
 ```
+- In a scene, create an empty `GameObject` and add your newly defined controller to it.
+  - This will automatically add a `WorldReference` on the `GameObject`.
+
+![][tutorial/step1]
+
 ___
 
 # References
