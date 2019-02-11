@@ -61,7 +61,9 @@ namespace Components
 
     public struct Physics : IComponent
     {
-        // Since structs can not have default values, the 'Default' attribute will cause the generator to generate the default values on the 'ComponentReference'.
+        // Since structs can not have default values, the 'Default' attribute will 
+        // cause the generator to generate the default values on the 
+        // 'ComponentReference'.
         [Default(1f)]
         public float Mass;
         [Default(3f)]
@@ -110,11 +112,14 @@ using UnityEngine;
 namespace Systems
 {
     // An 'IRun' system will be called on every 'Update'.
-    // A system may implement as many system interfaces it needs. See the 'Entia.Systems' namespace.
+    // A system may implement as many system interfaces it needs.
+    // See the 'Entia.Systems' namespace.
     public struct UpdateInput : IRun
     {
-        // Groups allow to efiiciently retrieve a subset of entities that correspond to a given query represented by the generic types group.
-        // This group will hold every entity that has a 'Components.Input' component and will give write access to it.
+        // Groups allow to efiiciently retrieve a subset of entities that 
+        // correspond to a given query represented by the generic types group.
+        // This group will hold every entity that has a 'Components.Input' 
+        // component and will give write access to it.
         public readonly Group<Write<Components.Input>> Group;
 
         public void Run()
@@ -131,12 +136,15 @@ namespace Systems
 
     public struct UpdateVelocity : IRun
     {
-        // Queries can also be defined as a separate type which is convenient for large queries.
-        // The 'None' attribute means that all entities that have a 'Components.IsFrozen' component will be excluded from the query results.
+        // Queries can also be defined as a separate type which is convenient 
+        // for large queries.
+        // The 'None' attribute means that all entities that have a 
+        // 'Components.IsFrozen' component will be excluded from the query results.
         [None(typeof(Components.IsFrozen))]
         public readonly struct Query : IQueryable
         {
-            // A queryable can only hold queryable fields. They can not hold components directly.
+            // A queryable can only hold queryable fields. They can not hold 
+            // components directly.
             public readonly Write<Components.Velocity> Velocity;
             public readonly Read<Components.Motion> Motion;
             public readonly Read<Components.Physics> Mass;
@@ -146,7 +154,8 @@ namespace Systems
         public readonly Group<Query> Group;
 
         // Resources hold world-global data.
-        // 'Entia.Resources.Time' is a library resource that holds Unity's 'Time.deltaTime'.
+        // 'Entia.Resources.Time' is a library resource that holds 
+        // Unity's 'Time.deltaTime'.
         public readonly Resource<Entia.Resources.Time>.Read Time;
 
         public void Run()
@@ -164,19 +173,25 @@ namespace Systems
                 velocity.X *= drag;
                 velocity.Y *= drag;
 
-                velocity.X += (input.Direction * motion.Acceleration * time.Delta) / physics.Mass;
+                var move = (input.Direction * motion.Acceleration) / physics.Mass;
+                velocity.X += move * time.Delta;
+
                 if (input.Jump) velocity.Y += motion.JumpForce / physics.Mass;
                 velocity.Y += physics.Gravity * time.Delta;
 
-                if (velocity.X < -motion.MaximumSpeed) velocity.X = -motion.MaximumSpeed;
-                if (velocity.X > motion.MaximumSpeed) velocity.X = motion.MaximumSpeed;
+                // Clamp horizontal velocity.
+                if (velocity.X < -motion.MaximumSpeed)
+                    velocity.X = -motion.MaximumSpeed;
+                if (velocity.X > motion.MaximumSpeed)
+                    velocity.X = motion.MaximumSpeed;
             }
         }
     }
 
     public struct UpdatePosition : IRun
     {
-        // 'Unity<Transform>' is a Unity-specific query that gives access to core Unity components.
+        // 'Unity<Transform>' is a Unity-specific query that gives access 
+        // to core Unity components.
         // Note that it will not work for custom 'MonoBehaviour' types.
         public readonly Group<Unity<Transform>, Write<Components.Velocity>> Group;
 
