@@ -95,15 +95,16 @@ namespace Components
 ```
 - Create an empty `GameObject` named _'Player'_, add the newly defined [components][wiki/component] to it and tweak their values (you may addionally add a `SpriteRenderer` to the `GameObject` to visualize it).
   - By focusing Unity, the code generator should run and create a _Generated_ folder with generated versions of your [components][wiki/component].
-  - If no `GeneratorSettings` asset previously existed, the generator will create a default one named _Settings_ in the same folder where you installed **Entia.Unity**.
+  - If no `GeneratorSettings` asset previously existed, the generator will create a default one named _'Settings'_ in the same folder where you installed **Entia.Unity**.
   - Using the `GeneratorSettings` asset, you can customize the behavior of the generator.
-  - Notice that the [components][wiki/component] that you are adding are the generated `ComponentReference` that the generator produced in the _Generated_ folder.
+  - After the generation is complete, you should be able to find your components in the _Add Component_ dropdown of the `GameObject`.
+  - Notice that the [components][wiki/component] that you are adding to the `GameObject` are the generated `ComponentReference` of the _Generated_ folder.
   - Adding a [component][wiki/component] to a `GameObject` will automatically add an `EntityReference` to it.
 
 ![][tutorial/add-component]
 - Define a couple [systems][wiki/system] that will use the [components][wiki/component].
   - When the generator detects the use of a [queryable][wiki/queryable] type, it will generate convenient extensions to unpack instances of that type.
-  - You may need to focus Unity to trigger the generator.
+  - Note that you may need to focus Unity to trigger the generator.
 ```csharp
 using Entia.Injectables;
 using Entia.Queryables;
@@ -113,12 +114,12 @@ using UnityEngine;
 namespace Systems
 {
     // An 'IRun' system will be called on every 'Update'.
-    // A system may implement as many system interfaces it needs.
-    // See the 'Entia.Systems' namespace.
+    // A system may implement as many system interfaces as needed.
+    // See the 'Entia.Systems' namespace for more system interfaces.
     public struct UpdateInput : IRun
     {
-        // Groups allow to efiiciently retrieve a subset of entities that 
-        // correspond to a given query represented by the generic types group.
+        // Groups allow to efficiently retrieve a subset of entities that 
+        // correspond to a given query represented by the generic types of the group.
         // This group will hold every entity that has a 'Components.Input' 
         // component and will give write access to it.
         public readonly Group<Write<Components.Input>> Group;
@@ -233,6 +234,7 @@ namespace Controllers
     {
         // This 'Node' represents the execution behavior of systems.
         public override Node Node =>
+            // The 'Sequence' node executes its children in order.
             Sequence("TestController",
                 // This node holds a few useful Unity-specific library systems.
                 Nodes.Default,
