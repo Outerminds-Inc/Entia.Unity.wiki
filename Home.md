@@ -11,8 +11,11 @@
 [wiki/component]:https://github.com/outerminds/Entia/wiki/Component
 [wiki/system]:https://github.com/outerminds/Entia/wiki/System
 [wiki/resource]:https://github.com/outerminds/Entia/wiki/Resource
+[wiki/node]:https://github.com/outerminds/Entia/wiki/Node
+[wiki/queryable]:https://github.com/outerminds/Entia/wiki/Queryable
 [tutorial/plugins]:https://github.com/outerminds/Entia.Unity/blob/master/Resources/Plugins.png
-[tutorial/step1]:https://github.com/outerminds/Entia.Unity/blob/master/Resources/Step1.png
+[tutorial/add-component]:https://github.com/outerminds/Entia.Unity/blob/master/Resources/AddComponent.png
+[tutorial/add-controller]:https://github.com/outerminds/Entia.Unity/blob/master/Resources/AddController.png
 [documentation]:./
 # ![Entia.Unity][logo]
 
@@ -46,12 +49,24 @@ ___
 - Define a couple [components][wiki/component].
 ```csharp
 using Entia;
+using Entia.Unity;
 
 namespace Components
 {
     public struct IsFrozen : IComponent { }
-    public struct Velocity : IComponent { public float X, Y; }
     public struct Mass : IComponent { public float Value; }
+
+    public struct Velocity : IComponent
+    {
+        [Disable]
+        public float X, Y;
+    }
+
+    public struct Input : IComponent
+    {
+        public float Direction;
+        public bool Jump;
+    }
 
     public struct Motion : IComponent
     {
@@ -60,10 +75,17 @@ namespace Components
     }
 }
 ```
-- By focusing Unity, the code generator should run and create a _Generated_ folder with generated versions of your [components][wiki/component].
+- In a Unity scene, create an empty `GameObject` named _Player_, add the newly defined [components][wiki/component] to it and tweak their values.
+  - By focusing Unity, the code generator should run and create a _Generated_ folder with generated versions of your [components][wiki/component].
   - If no `GeneratorSettings` asset previously existed, the generator will create a default one named _Settings_ in the same folder where you installed **Entia.Unity**.
   - Using the `GeneratorSettings` asset, you can customize the behavior of the generator.
-- Define a couple [systems][wiki/system]
+  - Notice that the [components][wiki/component] that you are adding are the generated `ComponentReference` that the generator produced in the _Generated_ folder.
+  - Adding a [component][wiki/component] to a `GameObject` will automatically add an `EntityReference` to it.
+
+![][tutorial/add-component]
+- Define a couple [systems][wiki/system] that will use the [components][wiki/component].
+  - When the generator detects the use of a [queryable][wiki/queryable] type, it will generate convenient extensions to unpack instances of that type.
+  - You may need to focus Unity to trigger the generator.
 ```csharp
 using Entia.Injectables;
 using Entia.Queryables;
@@ -72,6 +94,21 @@ using UnityEngine;
 
 namespace Systems
 {
+    public struct UpdateInput : IRun
+    {
+        public readonly Group<Write<Components.Input>> Group;
+
+        public void Run()
+        {
+            foreach (var item in Group)
+            {
+                ref var input = ref item.Input();
+                input.Direction = Input.GetAxis("Horizontal");
+                input.Jump = Input.GetKeyDown(KeyCode.UpArrow);
+            }
+        }
+    }
+
     public struct UpdateVelocity : IRun
     {
         [None(typeof(Components.IsFrozen))]
@@ -118,7 +155,7 @@ namespace Systems
     }
 }
 ```
-- Define a custom `ControllerReference` that will run your [systems][wiki/system].
+- Define a custom `ControllerReference` and define the execution [node][wiki/node] that will run your [systems][wiki/system].
 ```csharp
 using Entia.Core;
 using Entia.Nodes;
@@ -132,8 +169,9 @@ namespace Controllers
         public override Node Node =>
             Sequence("TestController",
                 Nodes.Default,
-                System<Systems.UpdatePosition>(),
-                System<Systems.UpdateVelocity>()
+                System<Systems.UpdateInput>(),
+                System<Systems.UpdateVelocity>(),
+                System<Systems.UpdatePosition>()
             );
     }
 }
@@ -141,7 +179,7 @@ namespace Controllers
 - In a scene, create an empty `GameObject` and add your newly defined controller to it.
   - This will automatically add a `WorldReference` on the `GameObject`.
 
-![][tutorial/step1]
+![][tutorial/add-controller]
 
 ___
 
