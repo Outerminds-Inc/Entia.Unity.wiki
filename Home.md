@@ -234,7 +234,7 @@ namespace Controllers
 
 ![][tutorial/add-controller]
 
-- Press _Play_ and appreciate your moving and jumping player [entity][wiki/entity].
+- Press _'Play'_ and appreciate your moving and jumping player [entity][wiki/entity].
 ___
 
 # References
