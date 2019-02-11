@@ -43,7 +43,6 @@ ___
 ![][tutorial/plugins]
 - Ensure that you have a _[.Net Core Runtime][net-core]_ with version 2.0+ (required for the code generator to work).
 - Optionally install the Visual Studio extension _Entia.Analyze.vsix_ to get _Entia_ specific code analysis.
-- For more details, please consult the [wiki][wiki].
 ___
 
 # Getting Started
@@ -237,6 +236,7 @@ namespace Controllers
 - Press _Play_ and appreciate your moving and jumping player [entity][wiki/entity].
 
 ![][tutorial/move-jump]
+- For more details, please consult the [wiki][wiki].
 ___
 
 # References
