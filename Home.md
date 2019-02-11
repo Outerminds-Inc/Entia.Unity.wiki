@@ -30,7 +30,7 @@ ___
 
 ### Content
 - [Installation](#installation)
-- [Getting Started](#getting-started)
+- [Tutorial](#tutorial)
 - [References](#references)
 - [Generator](#generator)
 - [Wiki][wiki]
@@ -45,7 +45,7 @@ ___
 - Optionally install the Visual Studio extension _Entia.Analyze.vsix_ to get _Entia_ specific code analysis.
 ___
 
-# Getting Started
+# Tutorial
 - Define a couple [components][wiki/component].
 ```csharp
 using Entia;
