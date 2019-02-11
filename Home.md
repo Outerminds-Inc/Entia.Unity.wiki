@@ -92,7 +92,7 @@ namespace Components
     }
 }
 ```
-- In a Unity scene, create an empty `GameObject` named _Player_, add the newly defined [components][wiki/component] to it and tweak their values (you may addionally add a `SpriteRenderer` to the `GameObject` to visualize it).
+- In a Unity scene, create an empty `GameObject` named _'Player'_, add the newly defined [components][wiki/component] to it and tweak their values (you may addionally add a `SpriteRenderer` to the `GameObject` to visualize it).
   - By focusing Unity, the code generator should run and create a _Generated_ folder with generated versions of your [components][wiki/component].
   - If no `GeneratorSettings` asset previously existed, the generator will create a default one named _Settings_ in the same folder where you installed **Entia.Unity**.
   - Using the `GeneratorSettings` asset, you can customize the behavior of the generator.
@@ -211,7 +211,7 @@ namespace Controllers
     }
 }
 ```
-- In a scene, create an empty `GameObject` and add your newly defined controller to it.
+- In a scene, create an empty `GameObject` named '_World_' and add your newly defined controller to it.
   - This will automatically add a `WorldReference` on the `GameObject`.
 
 ![][tutorial/add-controller]
