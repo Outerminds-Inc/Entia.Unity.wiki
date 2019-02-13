@@ -272,7 +272,7 @@ ___
   - Unity's profiler works with [**Entia**][entia] out of the box.
 
 ![][tutorial/unity-profiler]
-  - Additional information can be found in the `WorldReference` editor.
+  - Summary information can also be found in the `WorldReference` editor.
 
 ![][tutorial/world-profiler]
 
