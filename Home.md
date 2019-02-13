@@ -14,6 +14,7 @@
 [wiki/node]:https://github.com/outerminds/Entia/wiki/Node
 [wiki/queryable]:https://github.com/outerminds/Entia/wiki/Queryable
 [tutorial/plugins]:https://github.com/outerminds/Entia.Unity/blob/master/Resources/Plugins.PNG
+[tutorial/profiler]:https://github.com/outerminds/Entia.Unity/blob/master/Resources/Profiler.png
 [tutorial/generate]:https://github.com/outerminds/Entia.Unity/blob/master/Resources/Generate.png
 [tutorial/generator-settings]:https://github.com/outerminds/Entia.Unity/blob/master/Resources/GeneratorSettings.png
 [tutorial/add-component]:https://github.com/outerminds/Entia.Unity/blob/master/Resources/AddComponents.PNG
@@ -32,7 +33,7 @@ ___
 ### Content
 - [Installation](#installation)
 - [Tutorial](#tutorial)
-- [References](#references)
+- [Integration](#integration)
 - [Generator](#generator)
 - [Wiki][wiki]
 ___
@@ -262,11 +263,18 @@ namespace Controllers
 - For more details, please see [**Entia**][entia] or consult the [wiki][wiki].
 ___
 
-# References
+# Integration
+### References
 Most of the integration with the Unity game engine is done through what are called _references_. These are convenient `MonoBehaviour` wrappers that act as constructors and visualizers for [**Entia**][entia] elements. After initialization, references are only debug views for what is going on the [**Entia**][entia] side and are not strictly required. Other than [`ControllerReference`][wiki/controller] (which is where you define your execution graph), you will never have to define references yourself since the code generator will do all the boilerplate work.
 
+- Profiler
+  - Unity's profiler works with [**Entia**][entia] out of the box.
+  - Additional information can be found in the `WorldReference` editor.
+
+![][tutorial/profiler]
+
 # Generator
-A lightweight code generator comes packaged with **Entia.Unity** to make the integration with the Unity game engine seamless. It generates corresponding [references](#References) for every [component][wiki/component] and [resource][wiki/resource] that you define such that they can be inspected and adjusted in the editor just like regular `MonoBehaviour` components. Additionally, it will generate convenient extensions for your [systems][wiki/system] to simplify their usage.
+A lightweight code generator comes packaged with **Entia.Unity** to make the integration with the Unity game engine seamless. It generates corresponding references for every [component][wiki/component] and [resource][wiki/resource] that you define such that they can be inspected and adjusted in the editor just like regular `MonoBehaviour` components. Additionally, it will generate convenient extensions for your [systems][wiki/system] to simplify their usage.
 
 Most of the time you will not have to worry about the generator, but it is useful to know that it is triggered when a relevant C# script is saved or imported by the Unity editor. It can also be manually triggered using the menu _'Entia/Generator/Generate'_ or in the `GeneratorSettings` asset.
 
