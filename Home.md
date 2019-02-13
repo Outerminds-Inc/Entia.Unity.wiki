@@ -54,9 +54,9 @@ ___
   - The default values of the `GeneratorSettings` asset should satisfy most use-cases.
   - As long as the `Automatic` option is on in the `GeneratorSettings`, this is the only time that you will have to manually launch the generator or worry about it.
 
-![][tutorial/generate]
+  ![][tutorial/generate]
 
-![][tutorial/generator-settings]
+  ![][tutorial/generator-settings]
 - Define a couple [components][wiki/component] in the _'Assets/Scripts'_ folder.
 ```csharp
 using Entia;
@@ -108,7 +108,7 @@ namespace Components
   - You should be able to find them in the _'Add Component'_ dropdown of the `GameObject`.
   - Adding a [component][wiki/component] to a `GameObject` will automatically add the required `EntityReference` to it.
 
-![][tutorial/add-component]
+  ![][tutorial/add-component]
 - Define a couple [systems][wiki/system] that will use the [components][wiki/component] in the _'Assets/Scripts'_ folder.
   - When the generator detects the use of a [queryable][wiki/queryable] type, it will generate convenient extensions to unpack instances of that type.
   - Note that you may need to focus Unity to trigger the generator.
@@ -256,11 +256,11 @@ namespace Controllers
 - Create an empty `GameObject` named '_World_' and add your newly defined controller to it.
   - This will automatically add the required `WorldReference` on the `GameObject`.
 
-![][tutorial/add-controller]
+  ![][tutorial/add-controller]
 
 - Press _Play_ and appreciate your moving and jumping player [entity][wiki/entity].
 
-![][tutorial/move-jump]
+  ![][tutorial/move-jump]
 - For more details, please see [**Entia**][entia] or consult the [wiki][wiki].
 ___
 
@@ -271,10 +271,10 @@ ___
 - Profiler
   - Unity's profiler works with [**Entia**][entia] out of the box.
 
-![][tutorial/unity-profiler]
+    ![][tutorial/unity-profiler]
   - Summary information can also be found in the `WorldReference` editor.
 
-![][tutorial/world-profiler]
+    ![][tutorial/world-profiler]
 
 # Generator
 A lightweight code generator comes packaged with **Entia.Unity** to make the integration with the Unity game engine seamless. It generates corresponding references for every [component][wiki/component] and [resource][wiki/resource] that you define such that they can be inspected and adjusted in the editor just like regular `MonoBehaviour` components. Additionally, it will generate convenient extensions for your [systems][wiki/system] to simplify their usage.
