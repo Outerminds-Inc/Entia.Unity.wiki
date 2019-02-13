@@ -44,7 +44,8 @@ ___
 
 ![][tutorial/plugins]
 - Ensure that you have a _[.Net Core Runtime][net-core]_ with version 2.0+ (required for the code generator to work).
-- Optionally install the Visual Studio extension _Entia.Analyze.vsix_ to get [**Entia**][entia] specific code analysis.
+- Optionally install Unity templates by going to the _'Entia'_ menu, then _'Install'_ and '_Templates'_.
+- Optionally install the Visual Studio extension _'Entia.Analyze.vsix'_ to get [**Entia**][entia] specific code analysis.
 ___
 
 # Tutorial
@@ -278,4 +279,4 @@ The generator uses [Roslyn][roslyn] to run before the Unity compiler does such t
   - Renaming a type through refactor is always detected.
   - Renaming a file is detected.
   - Renaming or changing the `namespace` of a type is detected as long as the file is not renamed at the same time.
-- The generator exists only in the Unity editor and will never encumber your builds._
+- The generator exists only in the Unity editor and will never encumber your builds.
