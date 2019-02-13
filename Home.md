@@ -40,7 +40,7 @@ ___
 
 # Installation
 - [Download][releases] the most recent stable version of **Entia.Unity**.
-- Extract the content of the _zip_ file in a _Plugins_ folder in your Unity project (ex: _'Project/Assets/Plugins/Entia/'_).
+- Extract the content of the _zip_ file in a _'Plugins'_ folder in your Unity project (ex: _'Project/Assets/Plugins/Entia/'_).
 
 ![][tutorial/plugins]
 - Ensure that you have a _[.Net Core Runtime][net-core]_ with version 2.0+ (required for the code generator to work).
