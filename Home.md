@@ -55,6 +55,7 @@ ___
   - As long as the `Automatic` option is on in the `GeneratorSettings`, this is the only time that you will have to manually launch the generator or worry about it.
 
 ![][tutorial/generate]
+
 ![][tutorial/generator-settings]
 - Define a couple [components][wiki/component].
 ```csharp
