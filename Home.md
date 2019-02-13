@@ -57,7 +57,7 @@ ___
 ![][tutorial/generate]
 
 ![][tutorial/generator-settings]
-- Define a couple [components][wiki/component].
+- Define a couple [components][wiki/component] in the _'Assets/Scripts'_ folder.
 ```csharp
 using Entia;
 using Entia.Unity;
@@ -109,7 +109,7 @@ namespace Components
   - Adding a [component][wiki/component] to a `GameObject` will automatically add the required `EntityReference` to it.
 
 ![][tutorial/add-component]
-- Define a couple [systems][wiki/system] that will use the [components][wiki/component].
+- Define a couple [systems][wiki/system] that will use the [components][wiki/component] in the _'Assets/Scripts'_ folder.
   - When the generator detects the use of a [queryable][wiki/queryable] type, it will generate convenient extensions to unpack instances of that type.
   - Note that you may need to focus Unity to trigger the generator.
 ```csharp
