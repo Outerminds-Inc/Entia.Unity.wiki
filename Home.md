@@ -52,7 +52,7 @@ ___
 - In the _'Entia'_ menu, select _'Generator'_ and then _'Generate'_.
   - This will create a `GeneratorSettings` asset in your _'Entia'_ folder and will launch the generator.
   - The default values of the `GeneratorSettings` asset should satisfy most use-cases.
-  - As long as the `Automatic` option is on in the `GeneratorSettings`, this is the only time that you will have to manually launch the generator.
+  - As long as the `Automatic` option is on in the `GeneratorSettings`, this is the only time that you will have to manually launch the generator or worry about it.
 
 ![][tutorial/generate]
 ![][tutorial/generator-settings]
