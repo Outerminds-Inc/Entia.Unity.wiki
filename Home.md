@@ -14,7 +14,8 @@
 [wiki/node]:https://github.com/outerminds/Entia/wiki/Node
 [wiki/queryable]:https://github.com/outerminds/Entia/wiki/Queryable
 [tutorial/plugins]:https://github.com/outerminds/Entia.Unity/blob/master/Resources/Plugins.PNG
-[tutorial/profiler]:https://github.com/outerminds/Entia.Unity/blob/master/Resources/Profiler.png
+[tutorial/unity-profiler]:https://github.com/outerminds/Entia.Unity/blob/master/Resources/UnityProfiler.png
+[tutorial/world-profiler]:https://github.com/outerminds/Entia.Unity/blob/master/Resources/WorldProfiler.png
 [tutorial/generate]:https://github.com/outerminds/Entia.Unity/blob/master/Resources/Generate.png
 [tutorial/generator-settings]:https://github.com/outerminds/Entia.Unity/blob/master/Resources/GeneratorSettings.png
 [tutorial/add-component]:https://github.com/outerminds/Entia.Unity/blob/master/Resources/AddComponents.PNG
@@ -269,9 +270,11 @@ ___
 
 - Profiler
   - Unity's profiler works with [**Entia**][entia] out of the box.
+
+![][tutorial/unity-profiler]
   - Additional information can be found in the `WorldReference` editor.
 
-![][tutorial/profiler]
+![][tutorial/world-profiler]
 
 # Generator
 A lightweight code generator comes packaged with **Entia.Unity** to make the integration with the Unity game engine seamless. It generates corresponding references for every [component][wiki/component] and [resource][wiki/resource] that you define such that they can be inspected and adjusted in the editor just like regular `MonoBehaviour` components. Additionally, it will generate convenient extensions for your [systems][wiki/system] to simplify their usage.
