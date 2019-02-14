@@ -50,7 +50,7 @@ ___
 # Tutorial
 - Create an empty Unity scene.
 - Click on the _'Entia/Generator/Generate'_ menu.
-  - This will create a `GeneratorSettings` asset in your _'Entia'_ folder and will launch the generator.
+  - This will create a `GeneratorSettings` asset named _'Settings.asset'_ in your _'Entia'_ folder and will launch the generator.
   - The default values of the `GeneratorSettings` asset should satisfy most use-cases.
   - As long as the `Automatic` option is on in the `GeneratorSettings`, this is the only time that you will have to manually launch the generator or worry about it.
 
