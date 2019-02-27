@@ -1,7 +1,1 @@
 - **[Introduction](Home)**
-- **References**
-  - [[World]]
-  - [[Controller]]
-  - [[Entity]]
-  - [[Component]]
-  - [[Resource]]
