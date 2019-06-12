@@ -282,7 +282,7 @@ ___
 
 # Integration
 - References
-  - Most of the integration with the Unity game engine is done through what are called _references_. These are convenient `MonoBehaviour` wrappers that act as constructors and visualizers for [**Entia**][entia] elements. After initialization, references are only debug views for what is going on the [**Entia**][entia] side and are not strictly required. Other than [`ControllerReference`][wiki/controller] (which is where you define your execution graph), you will never have to define references yourself since the code generator will do all the boilerplate work.
+  - Most of the integration with the Unity game engine is done through what are called _references_. These are convenient `MonoBehaviour` wrappers that act as constructors and visualizers for [**Entia**][entia] elements. After initialization, references are only debug views for what is going on the [**Entia**][entia] side of things and are not strictly required. Other than [`NodeReference`][wiki/controller] (which is where you define an execution node), you will never have to define references yourself since the code generator will do all the boilerplate work.
 
 - Profiler
   - Unity's profiler works with [**Entia**][entia] out of the box.
