@@ -6,13 +6,17 @@
 [logo]:https://github.com/outerminds/Entia/blob/master/Resources/Logo.png
 [releases]:https://github.com/outerminds/Entia.Unity/releases
 [wiki]:https://github.com/outerminds/Entia.Unity/wiki
+[wiki/world]:https://github.com/outerminds/Entia.Unity/wiki/World
+[wiki/entity]:https://github.com/outerminds/Entia.Unity/wiki/Entity
+[wiki/component]:https://github.com/outerminds/Entia.Unity/wiki/Component
+[wiki/node]:https://github.com/outerminds/Entia.Unity/wiki/Node
 [wiki/controller]:https://github.com/outerminds/Entia.Unity/wiki/Controller
-[wiki/entity]:https://github.com/outerminds/Entia/wiki/Entity
-[wiki/component]:https://github.com/outerminds/Entia/wiki/Component
-[wiki/system]:https://github.com/outerminds/Entia/wiki/System
-[wiki/resource]:https://github.com/outerminds/Entia/wiki/Resource
-[wiki/node]:https://github.com/outerminds/Entia/wiki/Node
-[wiki/queryable]:https://github.com/outerminds/Entia/wiki/Queryable
+[enita/wiki/entity]:https://github.com/outerminds/Entia/wiki/Entity
+[entia/wiki/component]:https://github.com/outerminds/Entia/wiki/Component
+[entia/wiki/system]:https://github.com/outerminds/Entia/wiki/System
+[entia/wiki/resource]:https://github.com/outerminds/Entia/wiki/Resource
+[entia/wiki/node]:https://github.com/outerminds/Entia/wiki/Node
+[entia/wiki/queryable]:https://github.com/outerminds/Entia/wiki/Queryable
 [sample/ateroimania]:https://github.com/Magicolo/Entia.Unity.Sample.Asteroimania
 [tutorial/plugins]:https://github.com/outerminds/Entia.Unity/blob/master/Resources/Plugins.PNG
 [tutorial/templates]:https://github.com/outerminds/Entia.Unity/blob/master/Resources/Templates.png
@@ -22,6 +26,8 @@
 [tutorial/generator-settings]:https://github.com/outerminds/Entia.Unity/blob/master/Resources/GeneratorSettings.png
 [tutorial/add-component]:https://github.com/outerminds/Entia.Unity/blob/master/Resources/AddComponents.PNG
 [tutorial/add-controller]:https://github.com/outerminds/Entia.Unity/blob/master/Resources/AddController.PNG
+[tutorial/add-node]:https://github.com/outerminds/Entia.Unity/blob/master/Resources/AddNode.PNG
+[tutorial/added-node]:https://github.com/outerminds/Entia.Unity/blob/master/Resources/AddedNode.PNG
 [tutorial/move-jump]:https://github.com/outerminds/Entia.Unity/blob/master/Resources/MoveJump.gif
 # ![Entia.Unity][logo]
 
@@ -60,7 +66,7 @@ ___
   ![][tutorial/generate]
 
   ![][tutorial/generator-settings]
-- Define a couple [components][wiki/component] in the _'Assets/Scripts'_ folder.
+- Define a couple [components][entia/wiki/component] in the _'Assets/Scripts'_ folder.
 ```csharp
 using Entia;
 using Entia.Core;
@@ -106,14 +112,14 @@ namespace Components
     }
 }
 ```
-- Create an empty `GameObject` named _'Player'_, add the newly defined [components][wiki/component] to it and tweak their values (you may addionally add a `SpriteRenderer` to the `GameObject` to visualize it).
-  - The generator should've generated `ComponentReference` wrappers for your [components][wiki/component] in a _'Generated'_ folder.
+- Create an empty `GameObject` named _'Player'_, add the newly defined [components][entia/wiki/component] to it and tweak their values (you may addionally add a `SpriteRenderer` to the `GameObject` to visualize it).
+  - The generator should've generated `ComponentReference` wrappers for your [components][entia/wiki/component] in a _'Generated'_ folder.
   - You should be able to find them in the _'Add Component'_ dropdown of the `GameObject`.
-  - Adding a [component][wiki/component] to a `GameObject` will automatically add the required `EntityReference` to it.
+  - Adding a [component][entia/wiki/component] to a `GameObject` will automatically add the required `EntityReference` to it.
 
   ![][tutorial/add-component]
-- Define a couple [systems][wiki/system] that will use the [components][wiki/component] in the _'Assets/Scripts'_ folder.
-  - When the generator detects the use of a [queryable][wiki/queryable] type, it will generate convenient extensions to unpack instances of that type.
+- Define a couple [systems][entia/wiki/system] that will use the [components][entia/wiki/component] in the _'Assets/Scripts'_ folder.
+  - When the generator detects the use of a [queryable][entia/wiki/queryable] type, it will generate convenient extensions to unpack instances of that type.
   - Note that you may need to focus Unity to trigger the generator.
 ```csharp
 using Entia.Injectables;
@@ -231,23 +237,29 @@ namespace Systems
     }
 }
 ```
-- Define a custom [`ControllerReference`][wiki/controller] and define the execution [node][wiki/node] that will run your [systems][wiki/system].
+- Create an empty `GameObject` named '_World_' and add a `ControllerReference` to it.
+  - This will automatically add the required `WorldReference` on the `GameObject`.
+
+  ![][tutorial/add-controller]
+- On the `ControllerReference`, click the '_Create_' button in the empty '_Nodes_' list and name the newly created script '_Main_'. This will create a new `NodeReference` such that the execution [node][entia/wiki/node] that will run your [systems][entia/wiki/system] can be defined.
 ```csharp
 using Entia.Core;
 using Entia.Nodes;
 using Entia.Unity;
+using static Entia.Unity.Nodes;
 using static Entia.Nodes.Node;
+using UnityEngine;
 
-namespace Controllers
+namespace Nodes
 {
-    public class Main : ControllerReference
+    public sealed class Main : NodeReference
     {
         // This 'Node' represents the execution behavior of systems.
         public override Node Node =>
             // The 'Sequence' node executes its children in order.
-            Sequence(nameof(Main),
+            Sequence(name,
                 // This node holds a few useful Unity-specific library systems.
-                Nodes.Default,
+                Default,
                 // Any number of systems can be added here.
                 System<Systems.UpdateInput>(),
                 System<Systems.UpdateVelocity>(),
@@ -256,12 +268,10 @@ namespace Controllers
     }
 }
 ```
-- Create an empty `GameObject` named '_World_' and add your newly defined controller to it.
-  - This will automatically add the required `WorldReference` on the `GameObject`.
+- Go back to the `ControllerReference` and in the '_Nodes_' list, click the '+' and select the '_Nodes/Main_' `NodeReference`.
+  ![][tutorial/add-node] ![][tutorial/added-node]
 
-  ![][tutorial/add-controller]
-
-- Press _Play_ and appreciate your moving and jumping player [entity][wiki/entity].
+- Press _Play_ and appreciate your moving and jumping player [entity][entia/wiki/entity].
 
   ![][tutorial/move-jump]
 - For more details, please see [**Entia**][entia] or consult the [wiki][wiki].
@@ -280,7 +290,7 @@ ___
     ![][tutorial/world-profiler]
 
 # Generator
-A lightweight code generator comes packaged with **Entia.Unity** to make the integration with the Unity game engine seamless. It generates corresponding references for every [component][wiki/component] and [resource][wiki/resource] that you define such that they can be inspected and adjusted in the editor just like regular `MonoBehaviour` components. Additionally, it will generate convenient extensions for your [systems][wiki/system] to simplify their usage.
+A lightweight code generator comes packaged with **Entia.Unity** to make the integration with the Unity game engine seamless. It generates corresponding references for every [component][entia/wiki/component] and [resource][entia/wiki/resource] that you define such that they can be inspected and adjusted in the editor just like regular `MonoBehaviour` components. Additionally, it will generate convenient extensions for your [systems][entia/wiki/system] to simplify their usage.
 
 Most of the time you will not have to worry about the generator, but it is useful to know that it is triggered when a relevant C# script is saved or imported by the Unity editor. It can also be manually triggered using the menu _'Entia/Generator/Generate'_ or in the `GeneratorSettings` asset.
 
