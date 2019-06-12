@@ -269,7 +269,10 @@ namespace Nodes
 }
 ```
 - Go back to the `ControllerReference` and in the '_Nodes_' list, click the '+' and select the '_Nodes/Main_' `NodeReference`.
-  ![][tutorial/add-node] ![][tutorial/added-node]
+  
+  ![][tutorial/add-node] 
+  
+  ![][tutorial/added-node]
 
 - Press _Play_ and appreciate your moving and jumping player [entity][entia/wiki/entity].
 
